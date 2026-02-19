@@ -20,8 +20,6 @@ run;
 data ra;
 set dat;
 where pop_mpac2=1;
-if pop_RA=1 then RA=1;
-if pop_RA ne 1 then RA=2;
 run;
 
 *write out demo data in case;
