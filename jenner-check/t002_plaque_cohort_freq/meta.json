@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_plaque_cohort_freq",
+  "source_file": "AbstractAnalysis.sas",
+  "source_blob_sha": "c387bf126cc97a1315608ffb69d9df1252334c3a",
+  "source_commit": "b91c07507b4b84bfb5f567e7a883cf10fdc38547",
+  "tier": "real_data",
+  "notes": "PROC FREQ cross-tabulation pattern from the close of AbstractAnalysis.sas (proc freq; table RA*...), cross-classifying the RA flag against the demographic characteristics carried in the matched cohort (sexc, race_new, smoker, dm), with CHISQ on the sex table. Data is the first 100 records of the repo's matched_nearest3.csv inlined as DATALINES in autoexec."
+}

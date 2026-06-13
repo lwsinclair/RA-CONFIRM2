@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_abstract_cohort_counts",
+  "source_file": "AbstractAnalysis.sas",
+  "source_blob_sha": "c387bf126cc97a1315608ffb69d9df1252334c3a",
+  "source_commit": "b91c07507b4b84bfb5f567e7a883cf10fdc38547",
+  "tier": "real_data",
+  "notes": "Table 1 denominator setup from AbstractAnalysis.sas: RA recode, PROC SQL distinct-patient counts into macro vars, percent DATA step, PROC CONTENTS/PRINT. Data is the first 100 records of the repo's matched_nearest3.csv, inlined as DATALINES in autoexec (replacing the PROC IMPORT of a hardcoded Windows path) so the bundle is self-contained. Analysis statements verbatim from source."
+}

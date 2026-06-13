@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-06-13T23:52:51+07:00",
+  "_captured_run_id": "r_019ec1e647b275128525969dcc461724",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Macro variable T1 = 24",
+    "NOTE: Macro variable T2 = 76",
+    "NOTE: RA group t1=24 (24.0 pct)",
+    "NOTE: PROC PRINT completed: 10 observations printed"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

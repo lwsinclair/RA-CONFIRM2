@@ -1,0 +1,11 @@
+{
+  "_captured_at": "2026-06-13T23:53:42+07:00",
+  "_captured_run_id": "r_019ec1e712617170b48e221841879f14",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC FREQ"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

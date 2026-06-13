@@ -1,0 +1,124 @@
+/* autoexec.sas — t001_abstract_cohort_counts
+ *
+ * Sets the unlicensed-tier observation cap so the run reproduces
+ * regardless of the server's license state, then loads the matched
+ * RA cohort into WORK.DAT. The rows below are the first 100 records of
+ * matched_nearest3.csv (the 1:3 nearest-neighbour matched cohort that
+ * ships in this repository), pipe-delimited so the multi-word RACE_NEW
+ * categories survive intact. This stands in for the PROC IMPORT of
+ * matched_nearest3.csv in AbstractAnalysis.sas, keeping the analysis
+ * self-contained.
+ */
+options obs=100;
+
+data dat;
+  length cleerly_id $8 sexc $8 race_new $40;
+  infile datalines dlm='|' dsd truncover;
+  input cleerly_id $ RA age sexc $ race_new $ bmi htnc_yn dm dyslipidn smoker subclass;
+  /* htnc arrives as Yes/No text in the source; map to the same flag the
+     downstream code expects without altering the analysis variables */
+  htnc = (upcase(htnc_yn) = 'YES');
+  drop htnc_yn;
+datalines;
+010E3E77|0|82|Male|White|29.5841816173428|Yes|0|1|0|46
+018E43AA|0|70|Male|White|28.0557057869118|Yes|0|0|1|27
+031CB16A|1|66|Female|White|21.0150678400626|Yes|0|0|0|1
+05CEDCE9|0|60|Male|Black or African American|29.9753362079277|Yes|0|1|0|43
+06490B4E|0|68|Female|Black or African American|35.984524119558|Yes|1|1|0|26
+06E8580D|0|68|Female|White|28.5939277112714|Yes|0|0|1|24
+07EA7E75|0|61|Female|White|22.0603537981269|Yes|0|1|0|19
+0D364397|0|65|Male|White|31.1959492265726|Yes|0|1|0|11
+0DF0C12A|0|70|Male|White|25.7959183673469|Yes|0|1|0|41
+10C4CDEC|1|66|Female|White|29.7441998810232|No|0|0|0|2
+10FEEE40|1|68|Male|Black or African American|29.296875|Yes|0|1|1|3
+11053A9F|1|56|Female|White|31.6115866606733|Yes|0|0|1|4
+12688587|0|57|Female|White|37.6080278787776|No|0|0|0|3
+12A07ECD|1|51|Male|White|29.6495115633095|No|0|0|0|5
+1329CA33|0|48|Male|White|24.0740740740741|No|0|0|0|31
+13309EDF|0|72|Male|White|23.2628564430683|Yes|0|1|0|37
+1532ECAE|0|79|Female|White|36.6885442182602|Yes|1|1|0|3
+159494EC|0|67|Female|White|25.148605395519|No|1|1|0|50
+15AB19CA|1|76|Female|Other|31.0549732748066|Yes|1|1|0|6
+185E0441|0|72|Female|White|35.7559561895442|Yes|0|0|0|44
+1AEB201F|1|85|Male|White|27.8608312318665|Yes|0|1|0|7
+1B874589|0|79|Male|White|25.4176640025964|Yes|0|0|0|17
+1BB88329|0|52|Female|White|27.3180138197011|No|0|1|0|50
+1FDF32BC|0|73|Female|White|26.6553563410157|Yes|0|1|0|42
+2100F19E|0|51|Female|White|27.4756294930182|No|0|1|0|23
+2280041B|0|66|Female|White|29.3847566574839|No|0|0|0|9
+23D8203C|0|77|Male|White|27.3165341252557|No|0|1|0|44
+25D78425|0|51|Female|Black or African American|34.1805583302525|No|0|0|1|12
+26EB4991|0|62|Male|Black or African American|17.4005026112079|No|0|0|1|29
+27ECDDBE|0|67|Female|White|26.7759341149742|No|0|0|0|9
+2AC00AD8|1|80|Female|White|24.65483234714|No|0|1|1|8
+2ADD8EB9|0|71|Female|White|33.6732118776738|Yes|0|1|0|47
+2B9D7E43|0|78|Female|White|23.0657683537589|Yes|0|0|0|33
+2BBE73EA|0|60|Female|White|29.3847566574839|No|0|1|1|17
+2D6CF6C2|0|60|Male|White|25.711008267078|Yes|0|1|0|5
+2E49700B|1|71|Female|White|36.7591744772966|Yes|0|0|0|9
+2F997628|0|79|Female|White|32.8125|Yes|1|1|0|24
+30043520|0|65|Male|Black or African American|32.0512820512821|No|0|0|0|7
+30EE6AAF|1|54|Female|White|25.925925925926|No|0|0|0|10
+31F74307|0|68|Female|Other|23.5597346982046|No|0|1|0|47
+3276134F|1|41|Female|Black or African American|40.071885699327|Yes|0|0|0|11
+337F344B|0|56|Female|White|35.9963269054178|Yes|0|0|0|45
+346945DD|1|70|Male|White|35.2489795918367|No|0|1|0|12
+38D6BE40|0|63|Female|White|29.585798816568|Yes|0|0|0|51
+38D8BAA6|0|58|Female|White|30.6048484523074|Yes|1|1|1|31
+391CAED8|0|43|Female|Other|40.7439446366782|No|0|0|0|48
+39B7C59B|0|76|Female|White|35.900004613769|Yes|0|1|0|36
+3DE5B30F|0|76|Female|White|28.6287923854848|Yes|1|1|0|6
+3E8CA52D|0|76|Male|White|26.989619377163|Yes|0|1|0|30
+407B629F|0|66|Female|White|23.6652443615762|Yes|0|0|1|1
+408A5BBA|0|58|Female|Black or African American|31.7365966049644|Yes|1|1|0|11
+42023EB4|1|63|Female|White|34.7205242310137|No|0|0|0|13
+4266BD4A|0|71|Female|White|28.3987180007302|No|0|1|0|36
+4268A982|0|61|Female|White|22.6002629848784|No|0|0|1|20
+42E15895|0|72|Female|White|29.2063572408395|Yes|0|1|0|42
+42FB8E67|0|68|Female|White|27.3356401384083|Yes|0|1|0|16
+43649CB3|1|66|Female|Black or African American|20.983987603306|Yes|0|1|0|14
+446D9F12|0|62|Female|White|38.5941600285567|No|0|1|0|14
+45B733AD|0|61|Male|White|22.4913494809689|No|0|0|0|18
+466A1915|0|36|Female|White|34.5983843926231|No|0|0|0|38
+468C84F7|0|55|Female|Other|32.2707877657858|No|0|0|0|51
+4732F0F3|0|67|Male|White|22.1297397278372|No|0|0|0|6
+4AD24CBF|0|67|Male|Black or African American|21.484375|No|0|1|0|13
+4BE873D2|0|77|Female|White|29.4016657822113|No|0|1|0|8
+4FE930FE|1|62|Female|White|25.78125|Yes|0|1|0|15
+50FC5E66|0|60|Male|White|25.826446280992|No|0|1|1|4
+51ECAA1B|1|62|Female|Other|24.9834819196266|No|0|1|0|16
+533DA7B8|1|66|Female|White|31.6262764822436|Yes|0|1|0|17
+55788230|1|58|Female|White|26.0261748958953|Yes|0|1|1|18
+55CACB84|0|66|Female|White|24.453125|No|0|1|0|46
+571E2433|0|56|Male|Black or African American|32.1119524067063|Yes|0|1|0|27
+59698EE2|1|58|Female|White|30.8415518218911|Yes|0|0|0|19
+59DD77E3|0|63|Female|White|33.5566955735988|No|0|1|0|13
+59E433AE|0|64|Female|White|25.5102040816327|Yes|1|1|1|28
+5C586F35|0|65|Male|White|38.2761139517896|Yes|0|1|0|40
+5D0A29F9|0|74|Female|Other|30.3970877531072|Yes|0|1|0|9
+5EEF676C|0|74|Male|White|30.756367762549|No|0|0|0|42
+60150CA1|0|69|Female|White|23.7282033206042|No|0|1|1|49
+6081EF50|0|63|Female|White|33.023660908695|Yes|0|1|0|29
+62E5BD90|0|51|Female|White|17.9981634527089|No|0|0|0|48
+648151FC|0|56|Male|White|35.8795675974229|Yes|0|1|0|5
+64AF9013|0|70|Female|White|35.1541373715522|Yes|1|1|0|19
+66D407E0|1|73|Female|White|25.5102040816327|No|1|0|0|20
+67ACF371|0|49|Male|White|20.3273844844064|No|0|1|0|31
+68FE395A|0|52|Female|White|18.732782369146|No|0|0|0|25
+691ECF0F|0|78|Female|White|24.9107674003569|Yes|0|1|0|34
+6B5CD09B|1|67|Female|White|26.3159342886733|Yes|0|0|0|21
+6D26312A|1|56|Male|White|24.7288223140496|No|0|0|0|22
+6E114E96|1|59|Female|White|27.2680055401662|Yes|0|1|0|23
+6E4399DF|1|76|Male|White|30.0829004024872|Yes|0|1|0|24
+7048C693|0|71|Male|White|33.9506172839506|Yes|0|0|0|1
+739CC54F|0|77|Male|White|25.6611520347784|Yes|0|0|0|30
+762DCE79|0|75|Female|Other|25.9695290858726|Yes|0|1|0|47
+79C92DC9|0|60|Female|White|26.1224489795918|No|0|0|0|24
+7AE4F9CD|0|65|Male|White|24.784257517394|No|0|1|0|43
+7C86C1AF|0|76|Female|White|32.0461464508893|No|0|1|0|8
+7CE16440|0|56|Female|White|23.18339100346|No|0|0|0|43
+7D5C8FF1|0|74|Male|White|25.05930702663|No|0|1|0|12
+7DC0C540|0|70|Female|White|27.1808999081726|Yes|0|1|0|35
+7F544E01|0|82|Male|White|33.5029434192969|Yes|0|1|0|14
+;
+run;

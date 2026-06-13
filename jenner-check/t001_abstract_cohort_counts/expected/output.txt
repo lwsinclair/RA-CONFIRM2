@@ -1,0 +1,44 @@
+
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: ra
+Observations:  100
+Variables:     11
+
+Variables (in alphabetical order):
+
+  #  Variable    Type    Len  Format  Label
+---  ----------  ----  -----  ------  ----------
+  1  age          Num      8          age
+  2  bmi          Num      8          bmi
+  3  cleerly_id  Char      8          cleerly_id
+  4  dm           Num      8          dm
+  5  dyslipidn    Num      8          dyslipidn
+  6  htnc         Num      8          htnc
+  7  RA           Num      8          RA
+  8  race_new    Char     40          race_new
+  9  sexc        Char      8          sexc
+ 10  smoker       Num      8          smoker
+ 11  subclass     Num      8          subclass
+
+-------------------------------------------------------------------------------
+
+                                   RA-CONFIRM2 Matched Cohort - Table 1 Denominators                                    
+
+
+CLEERLY_ID  RA  AGE    SEXC                   RACE_NEW            BMI  SMOKER  DM  HTNC  DYSLIPIDN
+----------  --  ---  ------  -------------------------  -------------  ------  --  ----  ---------
+010E3E77     2   82  Male    White                      29.5841816173       0   0     1          1
+018E43AA     2   70  Male    White                      28.0557057869       1   0     1          0
+031CB16A     1   66  Female  White                      21.0150678401       0   0     1          0
+05CEDCE9     2   60  Male    Black or African American  29.9753362079       0   0     1          1
+06490B4E     2   68  Female  Black or African American  35.9845241196       0   1     1          1
+06E8580D     2   68  Female  White                      28.5939277113       1   0     1          0
+07EA7E75     2   61  Female  White                      22.0603537981       0   0     1          1
+0D364397     2   65  Male    White                      31.1959492266       0   0     1          1
+0DF0C12A     2   70  Male    White                      25.7959183673       0   0     1          1
+10C4CDEC     1   66  Female  White                       29.744199881       0   0     0          0
+
+... 90 more observations (showing 10 of 100)
+
